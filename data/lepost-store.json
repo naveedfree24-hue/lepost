@@ -1,0 +1,184 @@
+{
+  "reservations": [
+    {
+      "id": "res-101",
+      "customerName": "Camille Laurent",
+      "customerPhone": "06 42 18 90 11",
+      "customerEmail": "camille.l@paris15.fr",
+      "date": "2026-12-10",
+      "timeSlot": "19:30",
+      "guests": 6,
+      "spaceType": "salle_karaoke",
+      "packageId": "afterwork",
+      "packageTitle": "Afterwork Tapas & Karaoké",
+      "status": "seated",
+      "estimatedTotal": 114,
+      "notes": "Grande table en salle · Planche tapas + cocktails Le Florale",
+      "createdAt": "2026-12-10T11:42:50.421Z"
+    },
+    {
+      "id": "res-102",
+      "customerName": "Théo & Lina",
+      "customerPhone": "06 77 31 54 02",
+      "customerEmail": "theo.m@gmail.com",
+      "date": "2026-12-10",
+      "timeSlot": "21:00",
+      "guests": 10,
+      "spaceType": "salle_karaoke",
+      "packageId": "anniversaire",
+      "packageTitle": "Formule Anniversaire en Salle",
+      "status": "confirmed",
+      "estimatedTotal": 350,
+      "notes": "Anniversaire de Lina · Fondant chocolat avec bougies + micro ouvert",
+      "createdAt": "2026-12-10T13:42:50.421Z"
+    },
+    {
+      "id": "res-103",
+      "customerName": "Hugo Mercier",
+      "customerPhone": "07 81 09 44 29",
+      "customerEmail": "hugo.mercier@outlook.fr",
+      "date": "2026-12-10",
+      "timeSlot": "19:30",
+      "guests": 4,
+      "spaceType": "terrasse_ete",
+      "packageId": "terrasse_ete",
+      "packageTitle": "Apéro & Tapas en Terrasse",
+      "status": "confirmed",
+      "estimatedTotal": 60,
+      "notes": "Table en terrasse Rue de Vouillé · Tapas & Gallia pression",
+      "createdAt": "2026-12-10T14:42:50.421Z"
+    }
+  ],
+  "posSessions": [
+    {
+      "id": "pos-salle-1",
+      "spaceId": "salle-principale",
+      "spaceName": "Salle Principale · Dîner & Karaoké (40 places)",
+      "spaceType": "salle_karaoke",
+      "customerName": "Camille Laurent",
+      "guests": 6,
+      "packageTitle": "Afterwork Tapas & Karaoké",
+      "status": "active",
+      "startedAt": "2026-12-10T15:20:50.420Z",
+      "pausedRemainingSeconds": null,
+      "durationMinutes": 120,
+      "hourlyRate": 0,
+      "reservationId": "res-101",
+      "items": [
+        {
+          "id": "item-1",
+          "name": "Cocktail Le Florale",
+          "qty": 4,
+          "unitPrice": 11
+        },
+        {
+          "id": "item-2",
+          "name": "Planche Tapas Comptoir",
+          "qty": 2,
+          "unitPrice": 16
+        },
+        {
+          "id": "item-3",
+          "name": "Pinte Gallia / Ypra",
+          "qty": 3,
+          "unitPrice": 8
+        }
+      ]
+    },
+    {
+      "id": "pos-terrasse-1",
+      "spaceId": "terrasse-vouille",
+      "spaceName": "Terrasse d’Été · Rue de Vouillé (10 places)",
+      "spaceType": "terrasse_ete",
+      "customerName": "Libre pour accueil",
+      "guests": 0,
+      "packageTitle": "Service Terrasse & Tapas",
+      "status": "idle",
+      "startedAt": null,
+      "pausedRemainingSeconds": null,
+      "durationMinutes": 90,
+      "hourlyRate": 0,
+      "items": []
+    }
+  ],
+  "quotes": [
+    {
+      "id": "quo-mxhscgvc",
+      "contactName": "NAVEED",
+      "email": "naveedsr@hotmail.fr",
+      "phone": "343347PO",
+      "eventType": "Anniversaire",
+      "date": "2026-12-17",
+      "guests": 10,
+      "scope": "demi_salle",
+      "estimatedBudget": 410,
+      "message": "COCKTAIL E CANAPE",
+      "status": "nouveau",
+      "createdAt": "2026-12-10T16:42:43.176Z"
+    },
+    {
+      "id": "quo-201",
+      "contactName": "Sarah Benali",
+      "email": "sarah.benali@agence-rivegauche.fr",
+      "phone": "06 59 12 88 30",
+      "eventType": "Team Building / Afterwork Entreprise",
+      "date": "2026-12-10",
+      "guests": 35,
+      "scope": "privatisation_totale",
+      "estimatedBudget": 1580,
+      "message": "Équipe de 35 personnes dans le 15e : on veut privatiser la salle de 40 places avec tapas, dîner et karaoké ouvert.",
+      "status": "nouveau",
+      "createdAt": "2026-12-10T09:42:50.421Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-mardi",
+      "dayLabel": "Mardi",
+      "dateLabel": "Chaque mardi · 20h00",
+      "category": "blind_test",
+      "title": "Blind Test Pop & Tapas au Comptoir",
+      "timeRange": "20h00 – 23h00",
+      "description": "Formez votre équipe dans la grande salle : 4 manches musicales, buzzers sans fil et une tournée de shots offerte aux vainqueurs.",
+      "perk": "1ère pinte Gallia ou mocktail à 6€ pour les équipes inscrites",
+      "rsvpCount": 18,
+      "spotsLeft": 22
+    },
+    {
+      "id": "evt-mercredi",
+      "dayLabel": "Mercredi",
+      "dateLabel": "Chaque mercredi · 20h30",
+      "category": "annees_80_90",
+      "title": "Dîner Karaoké Années 80/90 en Salle",
+      "timeRange": "20h30 – 00h00",
+      "description": "De Céline Dion à Balavoine en passant par Daft Punk : toute la salle de 40 places reprend les classiques en chœur entre deux plats.",
+      "perk": "Assiette tapas offerte dès 4 convives sur réservation",
+      "rsvpCount": 22,
+      "spotsLeft": 18
+    },
+    {
+      "id": "evt-jeudi",
+      "dayLabel": "Jeudi",
+      "dateLabel": "Chaque jeudi · 21h00",
+      "category": "karaoke_battle",
+      "title": "Karaoké Ouvert & Duos du 15e",
+      "timeRange": "21h00 – 00h30",
+      "description": "Duos improvisés et chansons entre tables animés au comptoir par Anil. Pas de box isolée : toute la salle vous applaudit.",
+      "perk": "Fondant au chocolat offert à la meilleure prestation",
+      "rsvpCount": 27,
+      "spotsLeft": 13
+    },
+    {
+      "id": "evt-weekend",
+      "dayLabel": "Ven & Sam",
+      "dateLabel": "Week-end · 19h00 – 02h00",
+      "category": "nocturne",
+      "title": "Nocturnes Dîner, Tapas & Karaoké jusqu’à 02h",
+      "timeRange": "19h00 – 02h00",
+      "description": "Cuisine brasserie et tapas servies tard, cocktails maison et grande soirée karaoké dans la salle principale jusqu’à 2h du matin.",
+      "perk": "Tables groupes & anniversaires jusqu’à 40 personnes",
+      "rsvpCount": 30,
+      "spotsLeft": 10
+    }
+  ]
+}

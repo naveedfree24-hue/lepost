@@ -1,0 +1,8 @@
+{
+  "name": "Le Post – Bar Brasserie & Karaoké Paris 15e",
+  "description": "Restaurant karaoké Paris 15e au 24 Rue de Vouillé : dîner brasserie, tapas maison au comptoir et karaoké festif en salle (40 places) + terrasse d'été (10 places).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
