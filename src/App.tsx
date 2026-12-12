@@ -8,8 +8,10 @@ import { Navbar } from './components/Navbar';
 import { PackagesAndBoxSection } from './components/PackagesAndBoxSection';
 import { PosBackOfficeView } from './components/PosBackOfficeView';
 import { PrivatisationSection } from './components/PrivatisationSection';
+import { ReviewsPageView } from './components/ReviewsPageView';
 import type {
   AppStatePayload,
+  GuestReview,
   PackageId,
   PosSession,
   QuoteRequest,
@@ -19,7 +21,7 @@ import type {
 } from './types';
 
 export default function App() {
-  const [activeView, setActiveView] = useState<'public' | 'pos'>('public');
+  const [activeView, setActiveView] = useState<'public' | 'reviews' | 'pos'>('public');
   const [selectedPackage, setSelectedPackage] = useState<PackageId>('afterwork');
   const [selectedSpace, setSelectedSpace] = useState<SpaceType>('salle_karaoke');
   const [posSyncTick, setPosSyncTick] = useState(0);
@@ -28,6 +30,7 @@ export default function App() {
   const [posSessions, setPosSessions] = useState<PosSession[]>([]);
   const [quotes, setQuotes] = useState<QuoteRequest[]>([]);
   const [events, setEvents] = useState<VenueEvent[]>([]);
+  const [reviews, setReviews] = useState<GuestReview[]>([]);
 
   const fetchState = useCallback(async () => {
     try {
@@ -38,6 +41,7 @@ export default function App() {
       setPosSessions(data.posSessions || []);
       setQuotes(data.quotes || []);
       setEvents(data.events || []);
+      setReviews(data.reviews || []);
     } catch {
       // Fail gracefully if offline
     }
@@ -73,6 +77,19 @@ export default function App() {
     setQuotes((prev) => [quote, ...prev]);
   };
 
+  const handleReviewCreated = (review: GuestReview) => {
+    setReviews((prev) => [review, ...prev]);
+  };
+
+  const handleReviewUpdated = (updated: GuestReview) => {
+    setReviews((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
+  };
+
+  const openReviewsPage = () => {
+    setActiveView('reviews');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-[#F7F1E5] text-[#211913]">
       <Navbar
@@ -93,6 +110,20 @@ export default function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         />
+      ) : activeView === 'reviews' ? (
+        <ReviewsPageView
+          reviews={reviews}
+          onReviewCreated={handleReviewCreated}
+          onReviewUpdated={handleReviewUpdated}
+          onBackToSite={() => {
+            setActiveView('public');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onJumpToReserve={() => {
+            setActiveView('public');
+            setTimeout(() => jumpToSection('reserver'), 60);
+          }}
+        />
       ) : (
         <main>
           <HeroVideoStage
@@ -107,7 +138,12 @@ export default function App() {
           />
           <PackagesAndBoxSection onSelectPackage={handleSelectPackage} />
           <MenuAndHostSection />
-          <EventsAndGallerySection events={events} onEventUpdated={handleEventUpdated} />
+          <EventsAndGallerySection
+            events={events}
+            reviews={reviews}
+            onEventUpdated={handleEventUpdated}
+            onOpenReviews={openReviewsPage}
+          />
           <PrivatisationSection onQuoteCreated={handleQuoteCreated} />
           <LocationMapSection />
         </main>
@@ -118,6 +154,7 @@ export default function App() {
           setActiveView('pos');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
+        onOpenReviews={openReviewsPage}
         onJumpToSection={(id) => {
           if (activeView !== 'public') {
             setActiveView('public');

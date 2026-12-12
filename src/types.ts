@@ -89,6 +89,24 @@ export interface VenueEvent {
   spotsLeft: number;
 }
 
+export type ReviewCategory =
+  | 'karaoke_salle'
+  | 'cuisine_tapas'
+  | 'terrasse_bar'
+  | 'anniversaire';
+
+export interface GuestReview {
+  id: string;
+  authorName: string;
+  verifiedEmail: boolean;
+  rating: 1 | 2 | 3 | 4 | 5;
+  category: ReviewCategory;
+  visitContext: string;
+  comment: string;
+  createdAt: string;
+  helpfulCount: number;
+}
+
 export interface SlotAvailability {
   timeSlot: string;
   available: boolean;
@@ -101,4 +119,5 @@ export interface AppStatePayload {
   posSessions: PosSession[];
   quotes: QuoteRequest[];
   events: VenueEvent[];
+  reviews: GuestReview[];
 }

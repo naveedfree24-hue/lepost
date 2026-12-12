@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
-  activeView: 'public' | 'pos';
-  onSelectView: (view: 'public' | 'pos') => void;
+  activeView: 'public' | 'reviews' | 'pos';
+  onSelectView: (view: 'public' | 'reviews' | 'pos') => void;
   onJumpToSection: (sectionId: string) => void;
 }
 
@@ -14,10 +14,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleLink = (target: string, isPos = false) => {
+  const handleLink = (target: string, targetView: 'public' | 'reviews' | 'pos' = 'public') => {
     setMobileOpen(false);
-    if (isPos) {
-      onSelectView('pos');
+    if (targetView !== 'public') {
+      onSelectView(targetView);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -69,14 +69,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => handleLink('acces')}
-            className="hover:text-[#211913] hover:underline underline-offset-4 decoration-[#7D2634] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => handleLink('reviews', 'reviews')}
+            className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer hover:underline underline-offset-4 decoration-[#7D2634] ${
+              activeView === 'reviews' ? 'text-[#7D2634] font-semibold' : 'hover:text-[#211913]'
+            }`}
           >
-            Accès
+            Avis clients
           </button>
           <button
             type="button"
-            onClick={() => handleLink('pos', true)}
+            onClick={() => handleLink('pos', 'pos')}
             className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer hover:underline underline-offset-4 decoration-[#7D2634] ${
               activeView === 'pos' ? 'text-[#7D2634] font-semibold' : 'hover:text-[#211913]'
             }`}
@@ -133,6 +135,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
             <button
               type="button"
+              onClick={() => handleLink('reviews', 'reviews')}
+              className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#7D2634] hover:bg-[#EFE6D5]"
+            >
+              Avis clients (14+) &amp; Laisser un avis
+            </button>
+            <button
+              type="button"
               onClick={() => handleLink('acces')}
               className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#211913] hover:bg-[#EFE6D5]"
             >
@@ -140,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => handleLink('pos', true)}
+              onClick={() => handleLink('pos', 'pos')}
               className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#7D2634] hover:bg-[#EFE6D5]"
             >
               Caisse POS &amp; Synchronisation

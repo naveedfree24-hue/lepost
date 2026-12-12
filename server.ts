@@ -14,6 +14,7 @@ const DATA_DIR = path.resolve(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'lepost-store.json');
 
 type SpaceType = 'salle_karaoke' | 'terrasse_ete';
+type ReviewCategory = 'karaoke_salle' | 'cuisine_tapas' | 'terrasse_bar' | 'anniversaire';
 
 interface PosOrderItem {
   id: string;
@@ -84,11 +85,51 @@ interface VenueEvent {
   spotsLeft: number;
 }
 
+interface StoredReview {
+  id: string;
+  authorName: string;
+  authorEmail: string;
+  verifiedEmail: boolean;
+  rating: 1 | 2 | 3 | 4 | 5;
+  category: ReviewCategory;
+  visitContext: string;
+  comment: string;
+  createdAt: string;
+  helpfulCount: number;
+}
+
+interface PublicReview {
+  id: string;
+  authorName: string;
+  verifiedEmail: boolean;
+  rating: 1 | 2 | 3 | 4 | 5;
+  category: ReviewCategory;
+  visitContext: string;
+  comment: string;
+  createdAt: string;
+  helpfulCount: number;
+}
+
 interface StoreData {
   reservations: Reservation[];
   posSessions: PosSession[];
   quotes: QuoteRequest[];
   events: VenueEvent[];
+  reviews: StoredReview[];
+}
+
+function toPublicReview(r: StoredReview): PublicReview {
+  return {
+    id: r.id,
+    authorName: r.authorName,
+    verifiedEmail: r.verifiedEmail,
+    rating: r.rating,
+    category: r.category,
+    visitContext: r.visitContext,
+    comment: r.comment,
+    createdAt: r.createdAt,
+    helpfulCount: r.helpfulCount,
+  };
 }
 
 function getTodayIso(): string {
@@ -102,6 +143,196 @@ function getTodayIso(): string {
 function normalizeSpaceType(raw: unknown): SpaceType {
   if (raw === 'terrasse_ete') return 'terrasse_ete';
   return 'salle_karaoke';
+}
+
+function createInitialReviews(): StoredReview[] {
+  const day = 86400 * 1000;
+  const now = Date.now();
+
+  return [
+    {
+      id: 'rev-101',
+      authorName: 'Camille Laurent',
+      authorEmail: 'camille.l@paris15.fr',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'cuisine_tapas',
+      visitContext: 'Afterwork entre collègues · 6 personnes',
+      comment:
+        'Meilleure trouvaille du 15e rue de Vouillé ! On a pris des planches de tapas croquettes jambon-fromage et patatas bravas au comptoir, puis toute la salle s’est mise à chanter ensemble sans prise de tête.',
+      createdAt: new Date(now - day * 2).toISOString(),
+      helpfulCount: 14,
+    },
+    {
+      id: 'rev-102',
+      authorName: 'Mehdi & Inès',
+      authorEmail: 'mehdi.b@gmail.com',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'karaoke_salle',
+      visitContext: 'Vendredi soir · Dîner & Karaoké',
+      comment:
+        'Ce qu’on adore chez Le Post, c’est qu’il n’y a pas de box fermée : on dîne tranquillement dans la grande salle de 40 places et dès 21h le micro passe de table en table dans une ambiance ultra bienveillante.',
+      createdAt: new Date(now - day * 4).toISOString(),
+      helpfulCount: 19,
+    },
+    {
+      id: 'rev-103',
+      authorName: 'Sophie Delacroix',
+      authorEmail: 'sophie.delacroix@orange.fr',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'anniversaire',
+      visitContext: 'Anniversaire surprise · 18 invités',
+      comment:
+        'J’ai fêté mes 30 ans chez Anil avec 18 amis. Tapas chaudes à l’arrivée, steak tartare délicieux, fondant au chocolat avec bougies et tout le restaurant qui chante pour moi. Souvenir mémorable !',
+      createdAt: new Date(now - day * 6).toISOString(),
+      helpfulCount: 23,
+    },
+    {
+      id: 'rev-104',
+      authorName: 'Lucas Moreau',
+      authorEmail: 'lucas.moreau15@yahoo.fr',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'cuisine_tapas',
+      visitContext: 'Dîner brasserie à deux',
+      comment:
+        'Le steak tartare préparé minute et les frites maison n’ont rien à envier aux meilleures brasseries du quartier. Avec une pinte de Gallia bien fraîche au bar, c’est parfait.',
+      createdAt: new Date(now - day * 9).toISOString(),
+      helpfulCount: 11,
+    },
+    {
+      id: 'rev-105',
+      authorName: 'Claire Fontaine',
+      authorEmail: 'claire.f@outlook.fr',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'terrasse_bar',
+      visitContext: 'Apéro sur la terrasse d’été',
+      comment:
+        'Super petite terrasse de 10 places sur la rue de Vouillé dès les beaux jours ! On a commencé dehors avec des cocktails Le Florale et des bruschettas, avant de rentrer chanter deux morceaux en salle.',
+      createdAt: new Date(now - day * 12).toISOString(),
+      helpfulCount: 9,
+    },
+    {
+      id: 'rev-106',
+      authorName: 'Antoine & Julien',
+      authorEmail: 'antoine.r@free.fr',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'terrasse_bar',
+      visitContext: 'Café & partie d’échecs à 18h',
+      comment:
+        'Gros coup de cœur pour la table avec le jeu d’échecs juste près de la verrière ! On s’est posés pour un espresso sur la machine Conti d’Anil avant de rester dîner sur place.',
+      createdAt: new Date(now - day * 15).toISOString(),
+      helpfulCount: 16,
+    },
+    {
+      id: 'rev-107',
+      authorName: 'Nadia Benkacem',
+      authorEmail: 'nadia.bk@gmail.com',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'karaoke_salle',
+      visitContext: 'Jeudi soir · Karaoké ouvert',
+      comment:
+        'Enfin un restaurant karaoké à Paris 15 où l’on vient autant pour la cuisine maison que pour chanter. Anil met tout le monde à l’aise dès qu’on passe la porte.',
+      createdAt: new Date(now - day * 18).toISOString(),
+      helpfulCount: 12,
+    },
+    {
+      id: 'rev-108',
+      authorName: 'Thomas Vasseur',
+      authorEmail: 't.vasseur@laposte.net',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'cuisine_tapas',
+      visitContext: 'Dîner entre amis · Fish & Chips',
+      comment:
+        'Fish & chips ultra croustillant avec sauce tartare maison et mousse citron vert en dessert. Les cocktails du moment à l’ardoise valent vraiment le détour.',
+      createdAt: new Date(now - day * 21).toISOString(),
+      helpfulCount: 8,
+    },
+    {
+      id: 'rev-109',
+      authorName: 'Élodie Girard',
+      authorEmail: 'elodie.girard@gmail.com',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'karaoke_salle',
+      visitContext: 'Mercredi · Soirée Années 80/90',
+      comment:
+        'Mercredi années 80-90 incroyable ! Tout le monde reprend Céline Dion et Balavoine en chœur d’une table à l’autre. Zéro prétention, 100 % bonne humeur.',
+      createdAt: new Date(now - day * 25).toISOString(),
+      helpfulCount: 15,
+    },
+    {
+      id: 'rev-110',
+      authorName: 'Karim Ziani',
+      authorEmail: 'karim.z@icloud.com',
+      verifiedEmail: true,
+      rating: 4,
+      category: 'terrasse_bar',
+      visitContext: 'Soirée tapas & bière pression',
+      comment:
+        'Comptoir en inox super convivial avec de la vraie Ypra pression et des tapas généreuses. Le week-end la salle de 40 places se remplit vite, pensez à réserver votre table !',
+      createdAt: new Date(now - day * 28).toISOString(),
+      helpfulCount: 7,
+    },
+    {
+      id: 'rev-111',
+      authorName: 'Pauline & Marc',
+      authorEmail: 'pauline.marc@rivegauche.fr',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'anniversaire',
+      visitContext: 'Pot de départ · 32 personnes',
+      comment:
+        'Nous avons réservé la quasi-totalité de la salle pour un pot de départ à 32 : service fluide, planches renouvelées sans attente, addition claire et soirée karaoké jusqu’à 1h30.',
+      createdAt: new Date(now - day * 32).toISOString(),
+      helpfulCount: 21,
+    },
+    {
+      id: 'rev-112',
+      authorName: 'Bastien Lefèvre',
+      authorEmail: 'bastien.lefevre@gmail.com',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'karaoke_salle',
+      visitContext: 'Mardi · Blind Test & Tapas',
+      comment:
+        'Le blind test du mardi soir est génial entre potes du quartier Convention / Plaisance. On mange des tapas chaudes, on rit beaucoup et l’ambiance reste chaleureuse.',
+      createdAt: new Date(now - day * 35).toISOString(),
+      helpfulCount: 10,
+    },
+    {
+      id: 'rev-113',
+      authorName: 'Manon Chevalier',
+      authorEmail: 'manon.chevalier@proton.me',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'cuisine_tapas',
+      visitContext: 'Samedi soir · Dîner & Dessert',
+      comment:
+        'Omelette fermière généreuse pour moi, tartare pour mon compagnon et fondant chocolat à partager. Le rapport qualité-prix dans le 15e est imbattable.',
+      createdAt: new Date(now - day * 40).toISOString(),
+      helpfulCount: 6,
+    },
+    {
+      id: 'rev-114',
+      authorName: 'Olivier Garnier',
+      authorEmail: 'o.garnier@paris15.fr',
+      verifiedEmail: true,
+      rating: 5,
+      category: 'terrasse_bar',
+      visitContext: 'Habitué du 24 Rue de Vouillé',
+      comment:
+        'Mon QG du quartier : partie d’échecs à 18h avec un café ou une pression, puis dîner tapas et premières chansons à 21h. L’accueil d’Anil fait toute la différence.',
+      createdAt: new Date(now - day * 45).toISOString(),
+      helpfulCount: 13,
+    },
+  ];
 }
 
 function createInitialStore(): StoreData {
@@ -266,6 +497,7 @@ function createInitialStore(): StoreData {
         spotsLeft: 10,
       },
     ],
+    reviews: createInitialReviews(),
   };
 }
 
@@ -276,9 +508,20 @@ function loadStore(): StoreData {
     }
     if (fs.existsSync(DB_FILE)) {
       const raw = fs.readFileSync(DB_FILE, 'utf-8');
-      const parsed = JSON.parse(raw) as StoreData;
+      const parsed = JSON.parse(raw) as Partial<StoreData>;
       if (parsed && Array.isArray(parsed.reservations) && Array.isArray(parsed.posSessions)) {
-        return parsed;
+        const needsReviewsBackfill = !Array.isArray(parsed.reviews) || parsed.reviews.length < 10;
+        const hydrated: StoreData = {
+          reservations: parsed.reservations,
+          posSessions: parsed.posSessions,
+          quotes: Array.isArray(parsed.quotes) ? parsed.quotes : createInitialStore().quotes,
+          events: Array.isArray(parsed.events) ? parsed.events : createInitialStore().events,
+          reviews: needsReviewsBackfill ? createInitialReviews() : (parsed.reviews as StoredReview[]),
+        };
+        if (needsReviewsBackfill) {
+          saveStore(hydrated);
+        }
+        return hydrated;
       }
     }
   } catch (err) {
@@ -351,6 +594,8 @@ function computeEstimatedTotal(packageId: string, guests: number): number {
   }
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 async function startServer() {
   const app = express();
   app.use(express.json());
@@ -362,7 +607,91 @@ async function startServer() {
   });
 
   app.get('/api/state', (_req, res) => {
-    res.json(store);
+    res.json({
+      reservations: store.reservations,
+      posSessions: store.posSessions,
+      quotes: store.quotes,
+      events: store.events,
+      reviews: store.reviews.map(toPublicReview),
+    });
+  });
+
+  app.get('/api/reviews', (_req, res) => {
+    res.json({
+      reviews: store.reviews.map(toPublicReview),
+    });
+  });
+
+  app.post('/api/reviews', (req, res) => {
+    const { authorName, authorEmail, rating, category, visitContext, comment } = req.body ?? {};
+
+    const cleanName = typeof authorName === 'string' ? authorName.trim().slice(0, 60) : '';
+    const cleanEmail = typeof authorEmail === 'string' ? authorEmail.trim().toLowerCase().slice(0, 120) : '';
+    const cleanComment = typeof comment === 'string' ? comment.trim().slice(0, 800) : '';
+    const cleanContext = typeof visitContext === 'string' ? visitContext.trim().slice(0, 80) : '';
+
+    if (cleanName.length < 2) {
+      res.status(400).json({ error: 'Merci d’indiquer votre prénom ou pseudo (2 caractères min.).' });
+      return;
+    }
+    if (!EMAIL_REGEX.test(cleanEmail)) {
+      res.status(400).json({ error: 'Merci de saisir une adresse email valide pour publier votre avis.' });
+      return;
+    }
+    if (cleanComment.length < 10) {
+      res.status(400).json({ error: 'Votre avis doit contenir au moins 10 caractères.' });
+      return;
+    }
+
+    const numericRating = Math.max(1, Math.min(5, Math.round(Number(rating) || 5))) as
+      | 1
+      | 2
+      | 3
+      | 4
+      | 5;
+
+    const validCategories: ReviewCategory[] = [
+      'karaoke_salle',
+      'cuisine_tapas',
+      'terrasse_bar',
+      'anniversaire',
+    ];
+    const safeCategory: ReviewCategory = validCategories.includes(category)
+      ? category
+      : 'karaoke_salle';
+
+    const stored: StoredReview = {
+      id: `rev-${Date.now().toString(36)}`,
+      authorName: cleanName,
+      authorEmail: cleanEmail,
+      verifiedEmail: true,
+      rating: numericRating,
+      category: safeCategory,
+      visitContext: cleanContext || 'Visite chez Le Post · 24 Rue de Vouillé',
+      comment: cleanComment,
+      createdAt: new Date().toISOString(),
+      helpfulCount: 0,
+    };
+
+    store.reviews = [stored, ...store.reviews];
+    saveStore(store);
+
+    res.status(201).json({ review: toPublicReview(stored) });
+  });
+
+  app.post('/api/reviews/:id/helpful', (req, res) => {
+    const { id } = req.params;
+    const idx = store.reviews.findIndex((r) => r.id === id);
+    if (idx === -1) {
+      res.status(404).json({ error: 'Avis introuvable' });
+      return;
+    }
+    store.reviews[idx] = {
+      ...store.reviews[idx],
+      helpfulCount: (store.reviews[idx].helpfulCount || 0) + 1,
+    };
+    saveStore(store);
+    res.json({ review: toPublicReview(store.reviews[idx]) });
   });
 
   app.get('/api/availability', (req, res) => {

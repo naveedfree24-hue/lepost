@@ -19,31 +19,23 @@ export const VENUE_CAPACITY = {
 } as const;
 
 export const VENUE_IMAGES = {
-  // Brightened & living visuals anchored on the real venue interior
+  // Clean, bright, high-clarity visuals only (no raw blurry old photos)
   barCounterPeopleLiving: '/src/assets/images/bar_counter_people_living_1796924204030.jpg',
   diningHallLivingBright: '/src/assets/images/dining_hall_living_bright_1796924204399.jpg',
   chessTableValuable: '/src/assets/images/chess_table_valuable_1796924205588.jpg',
   espressoBarBright: '/src/assets/images/espresso_bar_bright_1796924205774.jpg',
   anilPortraitShining: '/src/assets/images/anil_portrait_shining_1796924205864.jpg',
 
-  // Additional living & terrace scenes
   heroLivingHall: '/src/assets/images/dining_hall_living_bright_1796924204399.jpg',
   tapasCounterLiving: '/src/assets/images/tapas_counter_living_1796922564246.jpg',
   tapasPlatterCloseup: '/src/assets/images/tapas_platter_closeup_1796922564983.jpg',
   summerTerrace: '/src/assets/images/summer_terrace_paris_1796922567938.jpg',
 
-  // Original raw smartphone photos uploaded by Anil (used in Before/After comparison)
-  realBarEspresso: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_16.41.03_fca98202.jpeg',
-  realBarTaps: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_16.41.19_a77d5970.jpeg',
-  realDiningRoom: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_16.41.35_53fb429c.jpeg',
-  realChessWindow: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_16.41.50_2ef15180.jpeg',
-  realAnilRaw: '/assets/aistudio/WhatsApp_Image_2026-12-10_at_16.36.38_4ba9f32c.jpeg',
-
   // Brightened fast-start H.264 polished videos
   livingAmbianceVideo: '/assets/aistudio/lepost-living-ambiance.mp4',
   realTourVideo: '/assets/aistudio/lepost-tour-polished.mp4',
 
-  // Real food photos
+  // Food & dessert photography
   tartare: '/src/assets/images/tartare_polished_1796917156601.jpg',
   fishChips: '/src/assets/images/fish_chips_polished_1796917158936.jpg',
   fondant: '/assets/aistudio/WhatsApp_Image_2026-12-02_at_13.42.14_7793b166.jpeg',
@@ -54,59 +46,46 @@ export const VENUE_IMAGES = {
 export interface GalleryPhotoItem {
   id: string;
   src: string;
-  originalRawSrc?: string;
   title: string;
   meta: string;
   caption: string;
-  needsCanvasPolish: boolean;
-  defaultPreset?: 'bistro' | 'espresso' | 'daylight';
 }
 
 export const VENUE_GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
     id: 'comptoir-convives-reel',
     src: VENUE_IMAGES.barCounterPeopleLiving,
-    originalRawSrc: VENUE_IMAGES.realBarTaps,
     title: 'Convives & Tapas devant le comptoir',
-    meta: 'Photo réelle sublimée · Tireuses Gallia/Ypra & cocktail Le Florale',
-    caption: 'Nos clients réunis devant le comptoir inox autour des planches de tapas et pressions fraîches.',
-    needsCanvasPolish: false,
+    meta: 'Comptoir inox · Tireuses Gallia/Ypra & cocktail Le Florale',
+    caption: 'Nos clients réunis devant le comptoir autour des planches de tapas et pressions fraîches.',
   },
   {
     id: 'soiree-salle-karaoke',
     src: VENUE_IMAGES.diningHallLivingBright,
-    originalRawSrc: VENUE_IMAGES.realDiningRoom,
     title: 'Karaoké convivial en salle (40 places)',
     meta: 'Restaurant & Scène ouverte · Aucune box fermée',
     caption: 'On dîne, on trinque et on chante tous ensemble dans la salle lumineuse de 40 couverts.',
-    needsCanvasPolish: false,
   },
   {
     id: 'table-echecs-precieuse',
     src: VENUE_IMAGES.chessTableValuable,
-    originalRawSrc: VENUE_IMAGES.realChessWindow,
     title: 'La Table d’Échecs côté verrière',
-    meta: '24 Rue de Vouillé · Photo réelle mise en valeur',
+    meta: '24 Rue de Vouillé · Échiquier en libre accès',
     caption: 'Notre table bois avec jeu d’échecs à disposition : café espresso, olives tapas et partie entre amis.',
-    needsCanvasPolish: false,
   },
   {
     id: 'anil-comptoir-rayonnant',
     src: VENUE_IMAGES.anilPortraitShining,
-    originalRawSrc: VENUE_IMAGES.realAnilRaw,
-    title: 'Anil rayonnant derrière son bar',
-    meta: 'Portrait réel restauré · Machine Conti & sirops Monin',
-    caption: 'Anil vous accueille chaleureusement au 24 Rue de Vouillé, du café du matin au dernier refrain.',
-    needsCanvasPolish: false,
+    title: 'Anil derrière son bar',
+    meta: 'Accueil chaleureux · Machine Conti & sirops Monin',
+    caption: 'Anil vous accueille au 24 Rue de Vouillé, du café du matin au dernier refrain.',
   },
   {
     id: 'comptoir-espresso-lumineux',
     src: VENUE_IMAGES.espressoBarBright,
-    originalRawSrc: VENUE_IMAGES.realBarEspresso,
     title: 'Comptoir Espresso & Tapas maison',
-    meta: 'Photo réelle éclaircie · Voile corrigé & netteté studio',
-    caption: 'Machine espresso rutilante, bouteilles Monin et assiettes de croquettes et charcuterie au bar.',
-    needsCanvasPolish: false,
+    meta: 'Croquettes jambon-fromage & charcuterie à partager',
+    caption: 'Machine espresso Conti, bouteilles Monin et assiettes de tapas préparées au bar.',
   },
   {
     id: 'terrasse-ete-vouille',
@@ -114,7 +93,6 @@ export const VENUE_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: 'La Terrasse d’Été · 10 places',
     meta: '24 Rue de Vouillé · Beaux jours & apéro en plein air',
     caption: '4 tables bistro côté rue pour profiter d’un Spritz, d’une pinte ou de tapas aux beaux jours.',
-    needsCanvasPolish: false,
   },
 ];
 
@@ -185,7 +163,7 @@ export interface DishItem {
   price: number;
   description: string;
   image?: string;
-  needsCanvasPolish?: boolean;
+  brightCss?: boolean;
   note: string;
 }
 
@@ -238,7 +216,7 @@ export const MENU_ITEMS: DishItem[] = [
     description:
       'Œufs plein air baveux à la française, tomates fraîches, oignons rouges croquants et vinaigrette balsamique.',
     image: VENUE_IMAGES.omelette,
-    needsCanvasPolish: true,
+    brightCss: true,
     note: 'Léger & généreux · Végétarien',
   },
   {
@@ -249,7 +227,7 @@ export const MENU_ITEMS: DishItem[] = [
     description:
       'Cœur tiède fondant au chocolat noir 70 %, servi sur son trait de coulis de fruits rouges acidulé.',
     image: VENUE_IMAGES.fondant,
-    needsCanvasPolish: true,
+    brightCss: true,
     note: 'Cuit à la commande · Idéal anniversaire',
   },
   {
@@ -260,7 +238,7 @@ export const MENU_ITEMS: DishItem[] = [
     description:
       'Mousse aérienne infusée aux zestes de citron vert frais, crème fouettée légère et coulis de baies.',
     image: VENUE_IMAGES.mousseCitron,
-    needsCanvasPolish: true,
+    brightCss: true,
     note: 'Frais & acidulé · Fait maison',
   },
   {

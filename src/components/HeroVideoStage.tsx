@@ -14,7 +14,6 @@ import {
 } from 'lucide-react';
 import { PACKAGE_OFFERS, REEL_SCENES, VENUE_IMAGES } from '../data/venueData';
 import type { PackageId, Reservation, SlotAvailability, SpaceType } from '../types';
-import { PolishedImage } from './PolishedImage';
 
 interface HeroVideoStageProps {
   selectedPackage: PackageId;
@@ -293,10 +292,11 @@ export const HeroVideoStage: React.FC<HeroVideoStageProps> = ({
                       idx === activeSceneIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
                     }`}
                   >
-                    <PolishedImage
+                    <img
                       src={scene.image}
                       alt={scene.title}
-                      polish={false}
+                      referrerPolicy="no-referrer"
+                      decoding="async"
                       className={`h-full w-full object-cover object-center brightness-[1.04] ${
                         isPlaying ? 'animate-ken-burns' : ''
                       }`}

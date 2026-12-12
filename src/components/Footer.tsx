@@ -3,10 +3,15 @@ import { MapPin, Phone } from 'lucide-react';
 
 interface FooterProps {
   onOpenPos: () => void;
+  onOpenReviews: () => void;
   onJumpToSection: (id: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenPos, onJumpToSection }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onOpenPos,
+  onOpenReviews,
+  onJumpToSection,
+}) => {
   return (
     <footer className="bg-[#EFE6D5] py-14 text-sm text-[#5E4F43]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -63,6 +68,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPos, onJumpToSection }) =>
                   className="hover:text-[#7D2634] cursor-pointer"
                 >
                   Galerie &amp; Vidéo du restaurant
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenReviews}
+                  className="font-medium text-[#7D2634] hover:underline cursor-pointer"
+                >
+                  Avis clients &amp; Laisser un avis
                 </button>
               </li>
               <li>

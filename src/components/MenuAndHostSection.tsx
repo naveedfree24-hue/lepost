@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Wine } from 'lucide-react';
 import { MENU_ITEMS, VENUE_IMAGES } from '../data/venueData';
-import { PolishedImage } from './PolishedImage';
 
 type CategoryFilter = 'all' | 'tapas' | 'plats' | 'desserts' | 'cocktails';
 
@@ -14,7 +13,7 @@ export const MenuAndHostSection: React.FC = () => {
   return (
     <section id="carte" className="border-b border-[#211913]/12 bg-[#EFE6D5] py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Meet Anil — Real Restored Portrait behind the Bar */}
+        {/* Meet Anil — Shining Portrait behind the Bar */}
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
           <div className="flex flex-col justify-between lg:col-span-7">
             <div>
@@ -63,6 +62,8 @@ export const MenuAndHostSection: React.FC = () => {
               src={VENUE_IMAGES.anilPortraitShining}
               alt="Anil, propriétaire et hôte du restaurant bar karaoké Le Post au 24 Rue de Vouillé, Paris 15e"
               referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
               className="h-full max-h-[500px] w-full object-cover object-top brightness-[1.06] contrast-[1.04] saturate-[1.06]"
             />
             <div
@@ -94,7 +95,7 @@ export const MenuAndHostSection: React.FC = () => {
             <div
               role="tablist"
               aria-label="Filtrer la carte"
-              className="inline-flex flex-wrap items-center gap-1 rounded-xl bg-[#FBF8F1] border border-[#211913]/10 p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-[#211913]/10 bg-[#FBF8F1] p-1"
             >
               {(
                 [
@@ -131,11 +132,15 @@ export const MenuAndHostSection: React.FC = () => {
               >
                 {item.image ? (
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#EFE6D5]">
-                    <PolishedImage
+                    <img
                       src={item.image}
                       alt={item.name}
-                      polish={item.needsCanvasPolish ? { preset: 'bistro', maxDimension: 900 } : false}
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03] ${
+                        item.brightCss ? 'brightness-[1.06] contrast-[1.05] saturate-[1.08]' : ''
+                      }`}
                     />
                   </div>
                 ) : (
