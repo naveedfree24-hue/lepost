@@ -9,8 +9,6 @@ import {
   Play,
   Sun,
   Users,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import { PACKAGE_OFFERS, REEL_SCENES, VENUE_IMAGES } from '../data/venueData';
 import type { PackageId, Reservation, SlotAvailability, SpaceType } from '../types';
@@ -39,9 +37,8 @@ export const HeroVideoStage: React.FC<HeroVideoStageProps> = ({
   externalPosSyncTick,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoFeed, setVideoFeed] = useState<'ambiance' | 'tour' | 'diaporama'>('ambiance');
+  const [videoFeed, setVideoFeed] = useState<'ambiance' | 'diaporama'>('ambiance');
   const [isPlaying, setIsPlaying] = useState(true);
-  const [tourMuted, setTourMuted] = useState(true);
   const [elapsedMs, setElapsedMs] = useState(0);
 
   // Booking state
@@ -213,21 +210,7 @@ export const HeroVideoStage: React.FC<HeroVideoStageProps> = ({
                       : 'text-[#5E4F43] hover:text-[#211913]'
                   }`}
                 >
-                  Ambiance &amp; Comptoir
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setVideoFeed('tour');
-                    setIsPlaying(true);
-                  }}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
-                    videoFeed === 'tour'
-                      ? 'bg-[#7D2634] text-[#FAF6EE]'
-                      : 'text-[#5E4F43] hover:text-[#211913]'
-                  }`}
-                >
-                  Visite réelle
+                  Vidéo &amp; Comptoir
                 </button>
                 <button
                   type="button"
@@ -269,21 +252,6 @@ export const HeroVideoStage: React.FC<HeroVideoStageProps> = ({
                   preload="auto"
                   className="h-full w-full object-cover object-center brightness-[1.08] contrast-[1.04] saturate-[1.08]"
                 />
-              ) : videoFeed === 'tour' ? (
-                <div className="flex h-full w-full items-center justify-center bg-[#EFE6D5]">
-                  <video
-                    key="hero-tour"
-                    ref={videoRef}
-                    src={VENUE_IMAGES.realTourVideo}
-                    poster={VENUE_IMAGES.barCounterPeopleLiving}
-                    autoPlay
-                    loop
-                    muted={tourMuted}
-                    playsInline
-                    preload="auto"
-                    className="h-full w-auto max-w-full object-contain brightness-[1.12] contrast-[1.05]"
-                  />
-                </div>
               ) : (
                 REEL_SCENES.map((scene, idx) => (
                   <div
@@ -311,24 +279,11 @@ export const HeroVideoStage: React.FC<HeroVideoStageProps> = ({
               <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-xs font-medium text-[#FAF6EE] drop-shadow-sm sm:text-sm">
                   {videoFeed === 'ambiance'
-                    ? 'Comptoir animé, tapas maison, grande salle karaoké & coin échecs · 24 Rue de Vouillé'
-                    : videoFeed === 'tour'
-                    ? 'Visite vidéo réelle éclaircie du comptoir et de la salle'
+                    ? 'Comptoir animé, planches, grande salle karaoké & coin échecs · 24 Rue de Vouillé'
                     : currentScene.caption}
                 </p>
 
                 <div className="flex items-center gap-2">
-                  {videoFeed === 'tour' && (
-                    <button
-                      type="button"
-                      onClick={() => setTourMuted((m) => !m)}
-                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#FAF6EE]/35 bg-[#211913]/75 px-3 text-xs font-medium text-[#FAF6EE] backdrop-blur-sm hover:border-[#F3CA7A] cursor-pointer"
-                    >
-                      {tourMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                      <span>{tourMuted ? 'Son coupé' : 'Son actif'}</span>
-                    </button>
-                  )}
-
                   <button
                     type="button"
                     onClick={() => setIsPlaying((p) => !p)}
@@ -609,7 +564,7 @@ export const HeroVideoStage: React.FC<HeroVideoStageProps> = ({
                         <option value="afterwork">Afterwork Tapas · 19€/p</option>
                         <option value="diner_karaoke">Dîner &amp; Scène · 29€/p</option>
                         <option value="anniversaire">Anniversaire · 35€/p</option>
-                        <option value="terrasse_ete">Terrasse Tapas · dès 15€</option>
+                        <option value="terrasse_ete">Terrasse Tapas · dès 13€</option>
                       </select>
                     </label>
                   </div>

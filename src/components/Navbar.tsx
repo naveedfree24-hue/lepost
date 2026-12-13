@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
-  activeView: 'public' | 'reviews' | 'pos';
-  onSelectView: (view: 'public' | 'reviews' | 'pos') => void;
+  activeView: 'public' | 'menu' | 'reviews' | 'pos';
+  onSelectView: (view: 'public' | 'menu' | 'reviews' | 'pos') => void;
   onJumpToSection: (sectionId: string) => void;
 }
 
@@ -14,7 +14,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleLink = (target: string, targetView: 'public' | 'reviews' | 'pos' = 'public') => {
+  const handleLink = (
+    target: string,
+    targetView: 'public' | 'menu' | 'reviews' | 'pos' = 'public'
+  ) => {
     setMobileOpen(false);
     if (targetView !== 'public') {
       onSelectView(targetView);
@@ -55,17 +58,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => handleLink('carte')}
-            className="hover:text-[#211913] hover:underline underline-offset-4 decoration-[#7D2634] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => handleLink('menu', 'menu')}
+            className={`transition-colors whitespace-nowrap shrink-0 cursor-pointer hover:underline underline-offset-4 decoration-[#7D2634] ${
+              activeView === 'menu' ? 'text-[#7D2634] font-semibold' : 'hover:text-[#211913]'
+            }`}
           >
-            Tapas &amp; Carte
+            La Carte &amp; Menu
           </button>
           <button
             type="button"
             onClick={() => handleLink('galerie')}
             className="hover:text-[#211913] hover:underline underline-offset-4 decoration-[#7D2634] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Galerie &amp; Vidéo
+            Galerie
           </button>
           <button
             type="button"
@@ -121,10 +126,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => handleLink('carte')}
-              className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#211913] hover:bg-[#EFE6D5]"
+              onClick={() => handleLink('menu', 'menu')}
+              className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#7D2634] hover:bg-[#EFE6D5]"
             >
-              Tapas, Brasserie &amp; Cocktails
+              La Carte &amp; Menu (Tartines, Croques, Tapas)
             </button>
             <button
               type="button"

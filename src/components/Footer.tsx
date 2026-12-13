@@ -3,12 +3,14 @@ import { MapPin, Phone } from 'lucide-react';
 
 interface FooterProps {
   onOpenPos: () => void;
+  onOpenMenu: () => void;
   onOpenReviews: () => void;
   onJumpToSection: (id: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   onOpenPos,
+  onOpenMenu,
   onOpenReviews,
   onJumpToSection,
 }) => {
@@ -19,9 +21,8 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="md:col-span-5">
             <p className="font-display text-2xl font-semibold text-[#211913]">Le Post</p>
             <p className="mt-3 max-w-sm leading-relaxed">
-              Restaurant karaoké, bar à tapas et brasserie maison à Paris 15e. Une salle conviviale
-              de 40 places pour dîner et chanter ensemble (sans box fermée) + 10 places en terrasse
-              d’été.
+              Restaurant karaoké, bar et brasserie maison à Paris 15e. Une salle conviviale de 40
+              places pour dîner et chanter ensemble (sans box fermée) + 10 places en terrasse d’été.
             </p>
           </div>
 
@@ -55,10 +56,10 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   type="button"
-                  onClick={() => onJumpToSection('carte')}
-                  className="hover:text-[#7D2634] cursor-pointer"
+                  onClick={onOpenMenu}
+                  className="font-medium text-[#7D2634] hover:underline cursor-pointer"
                 >
-                  Tapas, Brasserie &amp; Cocktails
+                  La Carte : Tartines, Croques &amp; Petits Plats
                 </button>
               </li>
               <li>
@@ -111,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <p>© {new Date().getFullYear()} Le Post · Restaurant Karaoké &amp; Tapas Paris 15e</p>
+          <p>© {new Date().getFullYear()} Le Post · Restaurant Karaoké &amp; Brasserie Paris 15e</p>
           <p>L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</p>
         </div>
       </div>

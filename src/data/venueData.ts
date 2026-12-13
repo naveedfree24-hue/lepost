@@ -19,7 +19,7 @@ export const VENUE_CAPACITY = {
 } as const;
 
 export const VENUE_IMAGES = {
-  // Clean, bright, high-clarity visuals only (no raw blurry old photos)
+  // Bright living interior visuals anchored on the actual venue (zero old WhatsApp photos)
   barCounterPeopleLiving: '/src/assets/images/bar_counter_people_living_1796924204030.jpg',
   diningHallLivingBright: '/src/assets/images/dining_hall_living_bright_1796924204399.jpg',
   chessTableValuable: '/src/assets/images/chess_table_valuable_1796924205588.jpg',
@@ -31,16 +31,24 @@ export const VENUE_IMAGES = {
   tapasPlatterCloseup: '/src/assets/images/tapas_platter_closeup_1796922564983.jpg',
   summerTerrace: '/src/assets/images/summer_terrace_paris_1796922567938.jpg',
 
-  // Brightened fast-start H.264 polished videos
+  // Single bright 16:9 living ambiance video (Visite réelle removed)
   livingAmbianceVideo: '/assets/aistudio/lepost-living-ambiance.mp4',
-  realTourVideo: '/assets/aistudio/lepost-tour-polished.mp4',
 
-  // Food & dessert photography
+  // Realistic food, pastry & bar photography (every single menu dish has its own dedicated photo)
+  croqueMadame: '/src/assets/images/menu_croque_madame_monsieur_1797151824620.jpg',
+  croqueMonsieurOnly: '/src/assets/images/menu_croque_monsieur_only_1797152231213.jpg',
+  tartineSalade: '/src/assets/images/menu_tartine_salade_1797151827842.jpg',
+  tartineJambonComte: '/src/assets/images/menu_tartine_jambon_comte_1797152229726.jpg',
+  oeufsMayonnaise: '/src/assets/images/menu_oeufs_mayonnaise_1797152230954.jpg',
+  camembertPetitsPlats: '/src/assets/images/menu_camembert_roti_petits_plats_1797151827071.jpg',
+  omeletteSalade: '/src/assets/images/menu_omelette_salade_1797151826878.jpg',
+  fondantChocolat: '/src/assets/images/menu_fondant_chocolat_1797151826449.jpg',
+  cremeBrulee: '/src/assets/images/menu_creme_brulee_1797152230751.jpg',
+  plancheMixte: '/src/assets/images/menu_planche_mixte_1797151826601.jpg',
   tartare: '/src/assets/images/tartare_polished_1796917156601.jpg',
   fishChips: '/src/assets/images/fish_chips_polished_1796917158936.jpg',
-  fondant: '/assets/aistudio/WhatsApp_Image_2026-12-02_at_13.42.14_7793b166.jpeg',
-  mousseCitron: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_14.03.26_b88cf50e.jpeg',
-  omelette: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_13.29.46_7b9ac221.jpeg',
+  cocktailLeFlorale: '/src/assets/images/menu_cocktail_le_florale_1797152229741.jpg',
+  bierePressionBar: '/src/assets/images/menu_biere_pression_bar_1797152231170.jpg',
 } as const;
 
 export interface GalleryPhotoItem {
@@ -56,8 +64,8 @@ export const VENUE_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     id: 'comptoir-convives-reel',
     src: VENUE_IMAGES.barCounterPeopleLiving,
     title: 'Convives & Tapas devant le comptoir',
-    meta: 'Comptoir inox · Tireuses Gallia/Ypra & cocktail Le Florale',
-    caption: 'Nos clients réunis devant le comptoir autour des planches de tapas et pressions fraîches.',
+    meta: 'Comptoir inox · Pressions artisanales & cocktail Le Florale',
+    caption: 'Nos clients réunis devant le comptoir autour des planches, croques et pressions fraîches.',
   },
   {
     id: 'soiree-salle-karaoke',
@@ -71,7 +79,7 @@ export const VENUE_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     src: VENUE_IMAGES.chessTableValuable,
     title: 'La Table d’Échecs côté verrière',
     meta: '24 Rue de Vouillé · Échiquier en libre accès',
-    caption: 'Notre table bois avec jeu d’échecs à disposition : café espresso, olives tapas et partie entre amis.',
+    caption: 'Notre table bois avec jeu d’échecs à disposition : café espresso, tapas et partie entre amis.',
   },
   {
     id: 'anil-comptoir-rayonnant',
@@ -83,16 +91,16 @@ export const VENUE_GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
     id: 'comptoir-espresso-lumineux',
     src: VENUE_IMAGES.espressoBarBright,
-    title: 'Comptoir Espresso & Tapas maison',
-    meta: 'Croquettes jambon-fromage & charcuterie à partager',
-    caption: 'Machine espresso Conti, bouteilles Monin et assiettes de tapas préparées au bar.',
+    title: 'Comptoir Espresso & Petits plats chauds',
+    meta: 'Croquettes, planches & espresso Conti',
+    caption: 'Machine espresso Conti, bouteilles Monin et assiettes préparées minute au bar.',
   },
   {
     id: 'terrasse-ete-vouille',
     src: VENUE_IMAGES.summerTerrace,
     title: 'La Terrasse d’Été · 10 places',
-    meta: '24 Rue de Vouillé · Beaux jours & apéro en plein air',
-    caption: '4 tables bistro côté rue pour profiter d’un Spritz, d’une pinte ou de tapas aux beaux jours.',
+    meta: '24 Rue de Vouillé · Beaux jours & déjeuner au soleil',
+    caption: '4 tables bistro côté rue pour profiter d’une tartine salade, d’un croque ou d’un verre.',
   },
 ];
 
@@ -107,22 +115,22 @@ export const PACKAGE_OFFERS: PackageOffer[] = [
     spaceType: 'salle_karaoke',
     recommended: true,
     highlights: [
-      '1 cocktail signature « Le Florale » ou pinte Gallia / Ypra',
-      'Tapas à partager (croquettes jambon-fromage, bravas & olives)',
+      '1 cocktail signature « Le Florale » ou pinte pression artisanale (50 cl)',
+      'Planches mixtes, croquettes ou camembert rôti à partager',
       'Accès libre au karaoké directement dans la salle principale (40 places)',
     ],
   },
   {
     id: 'diner_karaoke',
     title: 'Dîner Brasserie & Scène',
-    tagline: 'Manger maison à table puis chanter entre amis à Paris 15e',
+    tagline: 'Croque-Madame, Tartine Salade ou Tartare puis karaoké entre amis',
     priceLabel: '29€ / pers.',
     pricePerPerson: 29,
     durationLabel: 'Plat + Dessert + Chant',
     spaceType: 'salle_karaoke',
     highlights: [
-      'Plat brasserie maison au choix (Steak Tartare, Fish & Chips…)',
-      'Dessert maison (Fondant chocolat ou Mousse citron vert)',
+      'Plat au choix (Croque-Madame, Tartine chèvre & salade, Tartare ou Fish & Chips)',
+      'Dessert maison au choix (Fondant au chocolat & glace vanille ou Crème brûlée)',
       'Votre table réservée toute la soirée face au comptoir & karaoké',
     ],
   },
@@ -135,162 +143,239 @@ export const PACKAGE_OFFERS: PackageOffer[] = [
     durationLabel: 'Menu complet + fête',
     spaceType: 'salle_karaoke',
     highlights: [
-      'Tapas d’accueil + plat brasserie + 2 consommations par invité',
+      'Planches & tapas d’accueil + plat au choix + 2 consommations par invité',
       'Fondant au chocolat servi avec bougies et shot offert par Anil',
       'Dédicace musicale et micro ouvert pour souffler les bougies en chanson',
     ],
   },
   {
     id: 'terrasse_ete',
-    title: 'Apéro & Tapas en Terrasse',
+    title: 'Déjeuner & Apéro en Terrasse',
     tagline: 'Aux beaux jours : 10 places en terrasse sur Rue de Vouillé',
-    priceLabel: 'À la carte · dès 15€',
-    pricePerPerson: 15,
+    priceLabel: 'À la carte · dès 13€',
+    pricePerPerson: 13,
     durationLabel: 'Terrasse 10 places',
     spaceType: 'terrasse_ete',
     highlights: [
       '4 tables bistro en extérieur (jusqu’à 10 personnes en été)',
-      'Tapas chaudes au comptoir, Spritz & bières pression bien fraîches',
+      'Tartines avec salade, Croque-Monsieur, cocktails & pressions fraîches',
       'Accès immédiat à la salle intérieure & jeu d’échecs',
     ],
   },
 ];
 
+export type MenuCategory = 'croques_tartines' | 'petits_plats' | 'plats' | 'desserts_bar';
+
 export interface DishItem {
   id: string;
   name: string;
-  category: 'tapas' | 'plats' | 'desserts' | 'cocktails';
+  category: MenuCategory;
   price: number;
   description: string;
-  image?: string;
-  brightCss?: boolean;
+  image: string;
   note: string;
+  prepTime?: string;
 }
 
 export const MENU_ITEMS: DishItem[] = [
   {
-    id: 'assiette-tapas-comptoir',
-    name: 'Planche & Tapas du Comptoir à Partager',
-    category: 'tapas',
-    price: 16,
+    id: 'croque-madame',
+    name: 'Croque-Madame Gratiné & Salade',
+    category: 'croques_tartines',
+    price: 14,
     description:
-      'Croquettes jambon-fromage dorées, calamars croustillants, patatas bravas sauce maison, charcuterie fine, comté affiné et pain grillé.',
-    image: VENUE_IMAGES.espressoBarBright,
-    note: 'Tapas maison · Servi au bar ou à table',
+      'Pain de mie artisanal doré au four, jambon blanc de Paris, comté fondu, béchamel maison, œuf fermier au plat, salade verte et frites bistro.',
+    image: VENUE_IMAGES.croqueMadame,
+    note: 'Avec œuf au plat, frites & salade · Incontournable',
+    prepTime: 'Prêt en 10 min',
   },
   {
-    id: 'trio-croquettes-bravas',
-    name: 'Assiette Tapas Croquettes, Bruschetta & Bravas',
-    category: 'tapas',
+    id: 'croque-monsieur',
+    name: 'Croque-Monsieur Tradition & Salade',
+    category: 'croques_tartines',
+    price: 12,
+    description:
+      'Le vrai croque parisien sans œuf, gratiné au comté affiné et jambon blanc supérieur, coupé en deux et servi avec salade verte et moutarde de Dijon.',
+    image: VENUE_IMAGES.croqueMonsieurOnly,
+    note: 'Classique gratiné au four · Servi avec salade',
+    prepTime: 'Prêt en 8 min',
+  },
+  {
+    id: 'tartine-chevre-salade',
+    name: 'Tartine Chèvre Chaud, Miel & Tomates Rôties',
+    category: 'croques_tartines',
     price: 13,
     description:
-      'Croquettes jambon-fromage de la carte ardoise, bruschettas burrata & tomates rôties, pommes bravas et olives marinées.',
+      'Généreuses tranches de pain de campagne grillées, fromage de chèvre chaud gratiné au thym et miel de fleurs, tomates cerises rôties et salade verte assaisonnée.',
+    image: VENUE_IMAGES.tartineSalade,
+    note: 'Servi avec salade verte · Végétarien',
+    prepTime: 'Prêt en 8 min',
+  },
+  {
+    id: 'oeufs-mayo',
+    name: 'Œufs Mayonnaise Tradition du Comptoir',
+    category: 'petits_plats',
+    price: 7,
+    description:
+      'Œufs fermiers cuits à point, mayonnaise maison montée à la moutarde, ciboulette ciselée, pointe de paprika et tranches de baguette fraîche.',
+    image: VENUE_IMAGES.oeufsMayonnaise,
+    note: 'Entrée / Petit plat bistro · Rapide',
+    prepTime: 'Prêt en 4 min',
+  },
+  {
+    id: 'camembert-roti',
+    name: 'Camembert Rôti au Romarin & Pain Grillé',
+    category: 'petits_plats',
+    price: 15,
+    description:
+      'Camembert entier passé au four dans sa boîte, filet de miel, romarin frais et mouillettes de baguette toastées — facile et gourmand à partager.',
+    image: VENUE_IMAGES.camembertPetitsPlats,
+    note: 'Petit plat chaud · Idéal à 2 ou 3',
+    prepTime: 'Prêt en 12 min',
+  },
+  {
+    id: 'planche-mixte',
+    name: 'Planche Mixte Charcuterie & Fromages',
+    category: 'petits_plats',
+    price: 18,
+    description:
+      'Rosette, jambon de pays, comté affiné 18 mois, brie fondant, cornichons croquants, olives marinées et corbeille de baguette fraîche.',
+    image: VENUE_IMAGES.plancheMixte,
+    note: 'À partager au bar ou en salle',
+    prepTime: 'Prêt en 5 min',
+  },
+  {
+    id: 'tartine-jambon-comte',
+    name: 'Tartine Campagne Jambon Cru & Comté',
+    category: 'croques_tartines',
+    price: 14,
+    description:
+      'Grande tranche de pain au levain toasté, chiffonnade de jambon sec affiné, copeaux de comté, tomates confites au thym et bol de salade verte.',
+    image: VENUE_IMAGES.tartineJambonComte,
+    note: 'Servi avec bol de salade · Fait minute',
+    prepTime: 'Prêt en 7 min',
+  },
+  {
+    id: 'croquettes-bravas',
+    name: 'Tapas Croquettes Jambon-Fromage & Bravas',
+    category: 'petits_plats',
+    price: 12,
+    description:
+      'Assiette chaude servie au comptoir : croquettes dorées jambon-fromage, patatas bravas croustillantes et sauce maison.',
     image: VENUE_IMAGES.tapasPlatterCloseup,
-    note: 'À l’ardoise · Idéal entre deux chansons',
+    note: 'Tapas maison · Sans attente',
+    prepTime: 'Prêt en 8 min',
+  },
+  {
+    id: 'omelette-salade',
+    name: 'Omelette Fermière Emmental & Salade Verte',
+    category: 'plats',
+    price: 13,
+    description:
+      'Omelette baveuse aux œufs plein air, emmental fondant et ciboulette fraîche, servie avec sa salade verte et tomates cerises.',
+    image: VENUE_IMAGES.omeletteSalade,
+    note: 'Servi avec salade verte · Végétarien',
+    prepTime: 'Prêt en 7 min',
   },
   {
     id: 'tartare-maison',
-    name: 'Steak Tartare Tradition & Frites',
+    name: 'Steak Tartare Tradition & Frites Bistro',
     category: 'plats',
     price: 18,
     description:
-      'Bœuf charolais préparé à la minute, jaune d’œuf fermier, câpres, moutarde à l’ancienne, frites dorées et salade croquante.',
+      'Bœuf charolais préparé à la minute, jaune d’œuf fermier, câpres, moutarde à l’ancienne, frites dorées et salade verte.',
     image: VENUE_IMAGES.tartare,
     note: 'Classique d’Anil · Fait minute',
+    prepTime: 'Prêt en 10 min',
   },
   {
     id: 'fish-and-chips',
-    name: 'Fish & Chips Croustillant',
+    name: 'Fish & Chips Croustillant & Sauce Tartare',
     category: 'plats',
     price: 17,
     description:
-      'Filet de cabillaud pané maison ultra-croustillant, citron frais, sauce tartare maison, frites chaudes et mesclun.',
+      'Filet de cabillaud pané maison ultra-croustillant, citron frais, sauce tartare maison, frites chaudes et salade.',
     image: VENUE_IMAGES.fishChips,
     note: 'Best-seller soirée · Frites maison',
-  },
-  {
-    id: 'omelette-paysanne',
-    name: 'Omelette Fermière & Salade du Marché',
-    category: 'plats',
-    price: 14,
-    description:
-      'Œufs plein air baveux à la française, tomates fraîches, oignons rouges croquants et vinaigrette balsamique.',
-    image: VENUE_IMAGES.omelette,
-    brightCss: true,
-    note: 'Léger & généreux · Végétarien',
+    prepTime: 'Prêt en 12 min',
   },
   {
     id: 'fondant-chocolat',
-    name: 'Fondant Chocolat Noir & Coulis Framboise',
-    category: 'desserts',
+    name: 'Fondant Chocolat Noir & Glace Vanille',
+    category: 'desserts_bar',
     price: 8,
     description:
-      'Cœur tiède fondant au chocolat noir 70 %, servi sur son trait de coulis de fruits rouges acidulé.',
-    image: VENUE_IMAGES.fondant,
-    brightCss: true,
-    note: 'Cuit à la commande · Idéal anniversaire',
+      'Cœur tiède coulant au chocolat noir 70 %, servi avec son trait de coulis de framboise et sa quenelle de glace vanille.',
+    image: VENUE_IMAGES.fondantChocolat,
+    note: 'Dessert maison · Idéal anniversaire',
+    prepTime: 'Prêt en 10 min',
   },
   {
-    id: 'mousse-citron',
-    name: 'Mousse Citron Vert & Chantilly Maison',
-    category: 'desserts',
+    id: 'creme-brulee',
+    name: 'Crème Brûlée à la Vanille Bourbon',
+    category: 'desserts_bar',
     price: 8,
     description:
-      'Mousse aérienne infusée aux zestes de citron vert frais, crème fouettée légère et coulis de baies.',
-    image: VENUE_IMAGES.mousseCitron,
-    brightCss: true,
-    note: 'Frais & acidulé · Fait maison',
+      'Crème onctueuse infusée à la vanille bourbon, cassonade caramélisée au chalumeau à la commande, framboise fraîche et feuille de menthe.',
+    image: VENUE_IMAGES.cremeBrulee,
+    note: 'Dessert classique · Caramélisée minute',
+    prepTime: 'Prêt en 5 min',
   },
   {
     id: 'cocktail-le-florale',
-    name: 'Cocktail du Moment : Le Florale',
-    category: 'cocktails',
+    name: 'Cocktail du Moment : « Le Florale »',
+    category: 'desserts_bar',
     price: 11,
     description:
-      'Gin botanique, sirop de basilic frais, sirop de rose, tonic pétillant et blanc d’œuf monté en mousse soyeuse.',
-    image: VENUE_IMAGES.barCounterPeopleLiving,
-    note: 'À l’ardoise du comptoir · Happy Hour 18h–20h',
+      'Gin botanique, sirop de basilic frais, bouton de rose, tonic pétillant et mousse soyeuse — préparé devant vous sur le comptoir.',
+    image: VENUE_IMAGES.cocktailLeFlorale,
+    note: 'À l’ardoise · Happy Hour 18h–20h',
+    prepTime: 'Service bar',
   },
   {
     id: 'pression-gallia-ypra',
-    name: 'Pinte Pression : Gallia Paris ou Ypra Tripel',
-    category: 'cocktails',
+    name: 'Pinte Pression Artisanale Parisienne (50 cl)',
+    category: 'desserts_bar',
     price: 8,
     description:
-      'Bière artisanale parisienne Gallia ou Ypra Hoppy Tripel servie bien fraîche au comptoir, en salle ou devant la partie d’échecs.',
-    image: VENUE_IMAGES.chessTableValuable,
-    note: 'À la pression · Pinte 50 cl',
+      'Bière artisanale parisienne (La Parisienne Pale Ale, Gallia ou Ypra) tirée à la pression bien fraîche au comptoir, en salle ou en terrasse.',
+    image: VENUE_IMAGES.bierePressionBar,
+    note: 'Pinte 50 cl · Pression fraîche',
+    prepTime: 'Service bar',
   },
 ];
 
 export const POS_QUICK_ITEMS = [
-  { name: 'Planche Tapas Comptoir', price: 16 },
-  { name: 'Croquettes & Bravas', price: 13 },
+  { name: 'Croque-Madame & Salade', price: 14 },
+  { name: 'Croque-Monsieur & Salade', price: 12 },
+  { name: 'Tartine Chèvre & Salade', price: 13 },
+  { name: 'Tartine Jambon & Comté', price: 14 },
+  { name: 'Œufs Mayonnaise', price: 7 },
+  { name: 'Camembert Rôti', price: 15 },
+  { name: 'Planche Mixte', price: 18 },
   { name: 'Cocktail Le Florale', price: 11 },
-  { name: 'Pinte Gallia / Ypra', price: 8 },
-  { name: 'Tartare & Frites', price: 18 },
-  { name: 'Fish & Chips', price: 17 },
+  { name: 'Pinte Pression (50 cl)', price: 8 },
   { name: 'Fondant Chocolat', price: 8 },
-  { name: 'Café Espresso Conti', price: 3 },
+  { name: 'Crème Brûlée Vanille', price: 8 },
 ];
 
 export const REEL_SCENES = [
   {
     id: 'scene-1',
     image: VENUE_IMAGES.barCounterPeopleLiving,
-    caption: 'Convives devant le comptoir · Bières Gallia/Ypra, cocktails & tapas chaudes',
+    caption: 'Convives devant le comptoir · Bières Gallia/Ypra, cocktails & planches mixtes',
     title: 'Ambiance au comptoir · 24 Rue de Vouillé',
   },
   {
     id: 'scene-2',
     image: VENUE_IMAGES.diningHallLivingBright,
-    caption: 'Salle principale 40 places · Dîner & karaoké sans box fermée',
+    caption: 'Salle principale 40 places · Croques, tartines & karaoké sans box fermée',
     title: 'Manger, partager et chanter ensemble en salle',
   },
   {
     id: 'scene-3',
     image: VENUE_IMAGES.chessTableValuable,
-    caption: 'Coin échecs côté verrière · Cafés, tapas et parties conviviales',
+    caption: 'Coin échecs côté verrière · Cafés, petits plats et parties conviviales',
     title: 'La table d’échecs & terrasse d’été 10 places',
   },
 ];

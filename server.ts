@@ -211,7 +211,7 @@ function createInitialReviews(): StoredReview[] {
       category: 'terrasse_bar',
       visitContext: 'Apéro sur la terrasse d’été',
       comment:
-        'Super petite terrasse de 10 places sur la rue de Vouillé dès les beaux jours ! On a commencé dehors avec des cocktails Le Florale et des bruschettas, avant de rentrer chanter deux morceaux en salle.',
+        'Super petite terrasse de 10 places sur la rue de Vouillé dès les beaux jours ! On a commencé dehors avec des cocktails Le Florale et des tartines chaudes, avant de rentrer chanter deux morceaux en salle.',
       createdAt: new Date(now - day * 12).toISOString(),
       helpfulCount: 9,
     },
@@ -250,7 +250,7 @@ function createInitialReviews(): StoredReview[] {
       category: 'cuisine_tapas',
       visitContext: 'Dîner entre amis · Fish & Chips',
       comment:
-        'Fish & chips ultra croustillant avec sauce tartare maison et mousse citron vert en dessert. Les cocktails du moment à l’ardoise valent vraiment le détour.',
+        'Fish & chips ultra croustillant avec sauce tartare maison et crème brûlée à la vanille en dessert. Les cocktails du moment à l’ardoise valent vraiment le détour.',
       createdAt: new Date(now - day * 21).toISOString(),
       helpfulCount: 8,
     },
@@ -385,8 +385,8 @@ function createInitialStore(): StoreData {
         packageId: 'terrasse_ete',
         packageTitle: 'Apéro & Tapas en Terrasse',
         status: 'confirmed',
-        estimatedTotal: 60,
-        notes: 'Table en terrasse Rue de Vouillé · Tapas & Gallia pression',
+        estimatedTotal: 52,
+        notes: 'Table en terrasse Rue de Vouillé · Tapas & pression artisanale',
         createdAt: new Date(Date.now() - 3600 * 1000 * 1).toISOString(),
       },
     ],
@@ -407,8 +407,8 @@ function createInitialStore(): StoreData {
         reservationId: 'res-101',
         items: [
           { id: 'item-1', name: 'Cocktail Le Florale', qty: 4, unitPrice: 11 },
-          { id: 'item-2', name: 'Planche Tapas Comptoir', qty: 2, unitPrice: 16 },
-          { id: 'item-3', name: 'Pinte Gallia / Ypra', qty: 3, unitPrice: 8 },
+          { id: 'item-2', name: 'Planche Mixte', qty: 2, unitPrice: 18 },
+          { id: 'item-3', name: 'Pinte Pression (50 cl)', qty: 3, unitPrice: 8 },
         ],
       },
       {
@@ -588,7 +588,7 @@ function computeEstimatedTotal(packageId: string, guests: number): number {
     case 'anniversaire':
       return guests * 35;
     case 'terrasse_ete':
-      return guests * 15;
+      return guests * 13;
     default:
       return guests * 24;
   }

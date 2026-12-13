@@ -7,8 +7,6 @@ import {
   Music2,
   Sparkles,
   Star,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import { VENUE_GALLERY_PHOTOS, VENUE_IMAGES } from '../data/venueData';
 import type { GuestReview, VenueEvent } from '../types';
@@ -34,7 +32,6 @@ export const EventsAndGallerySection: React.FC<EventsAndGallerySectionProps> = (
 
   const [mediaMode, setMediaMode] = useState<'photos' | 'video'>('photos');
   const [selectedPhoto, setSelectedPhoto] = useState<number>(0);
-  const [tourMuted, setTourMuted] = useState(true);
 
   const currentPhoto = VENUE_GALLERY_PHOTOS[selectedPhoto];
 
@@ -176,12 +173,12 @@ export const EventsAndGallerySection: React.FC<EventsAndGallerySectionProps> = (
           })}
         </div>
 
-        {/* Clean High-Resolution Gallery & Fast-Start Videos (No Old Raw Photos) */}
+        {/* Clean High-Resolution Gallery & Single Bright 16:9 Living Video */}
         <div id="galerie" className="mt-16 border-t border-[#211913]/12 pt-14">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-medium text-[#7D2634]">
-                Galerie &amp; Vidéos · 24 Rue de Vouillé
+                Galerie &amp; Vidéo · 24 Rue de Vouillé
               </p>
               <h3 className="mt-2 font-display text-3xl font-semibold text-[#211913]">
                 Comptoir animé, salle 40 places, table d’échecs &amp; terrasse d’été
@@ -210,65 +207,31 @@ export const EventsAndGallerySection: React.FC<EventsAndGallerySectionProps> = (
                 }`}
               >
                 <Film className="h-3.5 w-3.5" />
-                <span>Vidéos du lieu (2)</span>
+                <span>Vidéo ambiance</span>
               </button>
             </div>
           </div>
 
           {mediaMode === 'video' ? (
-            <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-              {/* 16:9 Living Ambiance Video */}
-              <div className="overflow-hidden rounded-2xl border border-[#211913]/12 bg-[#FBF8F1] lg:col-span-8">
-                <video
-                  src={VENUE_IMAGES.livingAmbianceVideo}
-                  poster={VENUE_IMAGES.barCounterPeopleLiving}
-                  controls
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  className="aspect-[16/9] w-full bg-[#211913] object-cover brightness-[1.08] contrast-[1.04] saturate-[1.06]"
-                />
-                <div className="border-t border-[#211913]/10 px-5 py-4">
-                  <p className="font-display text-lg font-semibold text-[#211913]">
-                    Ambiance vivante · Comptoir animé, salle 40 places, échecs &amp; terrasse
-                  </p>
-                  <p className="mt-1 text-xs text-[#5E4F43]">
-                    Montage animé HD éclairci et encodé en H.264 fluide.
-                  </p>
-                </div>
-              </div>
-
-              {/* 9:16 Real Bar Walkthrough Video */}
-              <div className="flex flex-col overflow-hidden rounded-2xl border border-[#211913]/12 bg-[#FBF8F1] lg:col-span-4">
-                <div className="relative flex-1 bg-[#211913]">
-                  <video
-                    src={VENUE_IMAGES.realTourVideo}
-                    poster={VENUE_IMAGES.barCounterPeopleLiving}
-                    controls
-                    autoPlay
-                    loop
-                    muted={tourMuted}
-                    playsInline
-                    preload="metadata"
-                    className="mx-auto aspect-[9/16] max-h-[420px] w-full object-contain brightness-[1.10] contrast-[1.04]"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-3 border-t border-[#211913]/10 px-4 py-3.5 text-xs">
-                  <div>
-                    <p className="font-semibold text-[#211913]">Visite réelle du comptoir</p>
-                    <p className="text-[#5E4F43]">Vidéo du lieu éclaircie</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setTourMuted((m) => !m)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#211913]/20 bg-[#F7F1E5] px-3 py-1.5 font-medium text-[#211913] hover:border-[#7D2634] cursor-pointer"
-                  >
-                    {tourMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                    <span>{tourMuted ? 'Son coupé' : 'Son actif'}</span>
-                  </button>
-                </div>
+            <div className="mt-8 overflow-hidden rounded-2xl border border-[#211913]/12 bg-[#FBF8F1]">
+              <video
+                src={VENUE_IMAGES.livingAmbianceVideo}
+                poster={VENUE_IMAGES.barCounterPeopleLiving}
+                controls
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="aspect-[16/9] max-h-[560px] w-full bg-[#211913] object-cover brightness-[1.08] contrast-[1.04] saturate-[1.06]"
+              />
+              <div className="border-t border-[#211913]/10 px-6 py-4">
+                <p className="font-display text-lg font-semibold text-[#211913]">
+                  Ambiance vivante · Comptoir animé, salle 40 places, échecs &amp; terrasse
+                </p>
+                <p className="mt-1 text-xs text-[#5E4F43]">
+                  Montage animé HD lumineux au 24 Rue de Vouillé, Paris 15e.
+                </p>
               </div>
             </div>
           ) : (

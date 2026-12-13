@@ -4,6 +4,7 @@ import { Footer } from './components/Footer';
 import { HeroVideoStage } from './components/HeroVideoStage';
 import { LocationMapSection } from './components/LocationMapSection';
 import { MenuAndHostSection } from './components/MenuAndHostSection';
+import { MenuPageView } from './components/MenuPageView';
 import { Navbar } from './components/Navbar';
 import { PackagesAndBoxSection } from './components/PackagesAndBoxSection';
 import { PosBackOfficeView } from './components/PosBackOfficeView';
@@ -21,7 +22,7 @@ import type {
 } from './types';
 
 export default function App() {
-  const [activeView, setActiveView] = useState<'public' | 'reviews' | 'pos'>('public');
+  const [activeView, setActiveView] = useState<'public' | 'menu' | 'reviews' | 'pos'>('public');
   const [selectedPackage, setSelectedPackage] = useState<PackageId>('afterwork');
   const [selectedSpace, setSelectedSpace] = useState<SpaceType>('salle_karaoke');
   const [posSyncTick, setPosSyncTick] = useState(0);
@@ -85,9 +86,19 @@ export default function App() {
     setReviews((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
   };
 
+  const openMenuPage = () => {
+    setActiveView('menu');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const openReviewsPage = () => {
     setActiveView('reviews');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const jumpToReserveFromSubpage = () => {
+    setActiveView('public');
+    setTimeout(() => jumpToSection('reserver'), 60);
   };
 
   return (
@@ -110,6 +121,14 @@ export default function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
         />
+      ) : activeView === 'menu' ? (
+        <MenuPageView
+          onBackToSite={() => {
+            setActiveView('public');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          onJumpToReserve={jumpToReserveFromSubpage}
+        />
       ) : activeView === 'reviews' ? (
         <ReviewsPageView
           reviews={reviews}
@@ -119,10 +138,7 @@ export default function App() {
             setActiveView('public');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          onJumpToReserve={() => {
-            setActiveView('public');
-            setTimeout(() => jumpToSection('reserver'), 60);
-          }}
+          onJumpToReserve={jumpToReserveFromSubpage}
         />
       ) : (
         <main>
@@ -137,7 +153,7 @@ export default function App() {
             externalPosSyncTick={posSyncTick}
           />
           <PackagesAndBoxSection onSelectPackage={handleSelectPackage} />
-          <MenuAndHostSection />
+          <MenuAndHostSection onOpenMenu={openMenuPage} />
           <EventsAndGallerySection
             events={events}
             reviews={reviews}
@@ -154,6 +170,7 @@ export default function App() {
           setActiveView('pos');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
+        onOpenMenu={openMenuPage}
         onOpenReviews={openReviewsPage}
         onJumpToSection={(id) => {
           if (activeView !== 'public') {

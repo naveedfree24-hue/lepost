@@ -44,8 +44,8 @@
       "packageId": "terrasse_ete",
       "packageTitle": "Apéro & Tapas en Terrasse",
       "status": "confirmed",
-      "estimatedTotal": 60,
-      "notes": "Table en terrasse Rue de Vouillé · Tapas & Gallia pression",
+      "estimatedTotal": 52,
+      "notes": "Table en terrasse Rue de Vouillé · Tapas & pression artisanale",
       "createdAt": "2026-12-10T14:42:50.421Z"
     }
   ],
@@ -73,13 +73,13 @@
         },
         {
           "id": "item-2",
-          "name": "Planche Tapas Comptoir",
+          "name": "Planche Mixte",
           "qty": 2,
-          "unitPrice": 16
+          "unitPrice": 18
         },
         {
           "id": "item-3",
-          "name": "Pinte Gallia / Ypra",
+          "name": "Pinte Pression (50 cl)",
           "qty": 3,
           "unitPrice": 8
         }
@@ -179,6 +179,176 @@
       "perk": "Tables groupes & anniversaires jusqu’à 40 personnes",
       "rsvpCount": 30,
       "spotsLeft": 10
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-101",
+      "authorName": "Camille Laurent",
+      "authorEmail": "camille.l@paris15.fr",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "cuisine_tapas",
+      "visitContext": "Afterwork entre collègues · 6 personnes",
+      "comment": "Meilleure trouvaille du 15e rue de Vouillé ! On a pris des planches de tapas croquettes jambon-fromage et patatas bravas au comptoir, puis toute la salle s’est mise à chanter ensemble sans prise de tête.",
+      "createdAt": "2026-12-11T08:56:23.800Z",
+      "helpfulCount": 14
+    },
+    {
+      "id": "rev-102",
+      "authorName": "Mehdi & Inès",
+      "authorEmail": "mehdi.b@gmail.com",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "karaoke_salle",
+      "visitContext": "Vendredi soir · Dîner & Karaoké",
+      "comment": "Ce qu’on adore chez Le Post, c’est qu’il n’y a pas de box fermée : on dîne tranquillement dans la grande salle de 40 places et dès 21h le micro passe de table en table dans une ambiance ultra bienveillante.",
+      "createdAt": "2026-12-09T08:56:23.800Z",
+      "helpfulCount": 19
+    },
+    {
+      "id": "rev-103",
+      "authorName": "Sophie Delacroix",
+      "authorEmail": "sophie.delacroix@orange.fr",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "anniversaire",
+      "visitContext": "Anniversaire surprise · 18 invités",
+      "comment": "J’ai fêté mes 30 ans chez Anil avec 18 amis. Tapas chaudes à l’arrivée, steak tartare délicieux, fondant au chocolat avec bougies et tout le restaurant qui chante pour moi. Souvenir mémorable !",
+      "createdAt": "2026-12-07T08:56:23.800Z",
+      "helpfulCount": 23
+    },
+    {
+      "id": "rev-104",
+      "authorName": "Lucas Moreau",
+      "authorEmail": "lucas.moreau15@yahoo.fr",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "cuisine_tapas",
+      "visitContext": "Dîner brasserie à deux",
+      "comment": "Le steak tartare préparé minute et les frites maison n’ont rien à envier aux meilleures brasseries du quartier. Avec une pinte de Gallia bien fraîche au bar, c’est parfait.",
+      "createdAt": "2026-12-04T08:56:23.800Z",
+      "helpfulCount": 11
+    },
+    {
+      "id": "rev-105",
+      "authorName": "Claire Fontaine",
+      "authorEmail": "claire.f@outlook.fr",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "terrasse_bar",
+      "visitContext": "Apéro sur la terrasse d’été",
+      "comment": "Super petite terrasse de 10 places sur la rue de Vouillé dès les beaux jours ! On a commencé dehors avec des cocktails Le Florale et des tartines chaudes, avant de rentrer chanter deux morceaux en salle.",
+      "createdAt": "2026-12-01T08:56:23.800Z",
+      "helpfulCount": 9
+    },
+    {
+      "id": "rev-106",
+      "authorName": "Antoine & Julien",
+      "authorEmail": "antoine.r@free.fr",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "terrasse_bar",
+      "visitContext": "Café & partie d’échecs à 18h",
+      "comment": "Gros coup de cœur pour la table avec le jeu d’échecs juste près de la verrière ! On s’est posés pour un espresso sur la machine Conti d’Anil avant de rester dîner sur place.",
+      "createdAt": "2026-11-28T08:56:23.800Z",
+      "helpfulCount": 16
+    },
+    {
+      "id": "rev-107",
+      "authorName": "Nadia Benkacem",
+      "authorEmail": "nadia.bk@gmail.com",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "karaoke_salle",
+      "visitContext": "Jeudi soir · Karaoké ouvert",
+      "comment": "Enfin un restaurant karaoké à Paris 15 où l’on vient autant pour la cuisine maison que pour chanter. Anil met tout le monde à l’aise dès qu’on passe la porte.",
+      "createdAt": "2026-11-25T08:56:23.800Z",
+      "helpfulCount": 12
+    },
+    {
+      "id": "rev-108",
+      "authorName": "Thomas Vasseur",
+      "authorEmail": "t.vasseur@laposte.net",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "cuisine_tapas",
+      "visitContext": "Dîner entre amis · Fish & Chips",
+      "comment": "Fish & chips ultra croustillant avec sauce tartare maison et crème brûlée à la vanille en dessert. Les cocktails du moment à l’ardoise valent vraiment le détour.",
+      "createdAt": "2026-11-22T08:56:23.800Z",
+      "helpfulCount": 8
+    },
+    {
+      "id": "rev-109",
+      "authorName": "Élodie Girard",
+      "authorEmail": "elodie.girard@gmail.com",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "karaoke_salle",
+      "visitContext": "Mercredi · Soirée Années 80/90",
+      "comment": "Mercredi années 80-90 incroyable ! Tout le monde reprend Céline Dion et Balavoine en chœur d’une table à l’autre. Zéro prétention, 100 % bonne humeur.",
+      "createdAt": "2026-11-18T08:56:23.800Z",
+      "helpfulCount": 15
+    },
+    {
+      "id": "rev-110",
+      "authorName": "Karim Ziani",
+      "authorEmail": "karim.z@icloud.com",
+      "verifiedEmail": true,
+      "rating": 4,
+      "category": "terrasse_bar",
+      "visitContext": "Soirée tapas & bière pression",
+      "comment": "Comptoir en inox super convivial avec de la vraie Ypra pression et des tapas généreuses. Le week-end la salle de 40 places se remplit vite, pensez à réserver votre table !",
+      "createdAt": "2026-11-15T08:56:23.800Z",
+      "helpfulCount": 7
+    },
+    {
+      "id": "rev-111",
+      "authorName": "Pauline & Marc",
+      "authorEmail": "pauline.marc@rivegauche.fr",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "anniversaire",
+      "visitContext": "Pot de départ · 32 personnes",
+      "comment": "Nous avons réservé la quasi-totalité de la salle pour un pot de départ à 32 : service fluide, planches renouvelées sans attente, addition claire et soirée karaoké jusqu’à 1h30.",
+      "createdAt": "2026-11-11T08:56:23.800Z",
+      "helpfulCount": 21
+    },
+    {
+      "id": "rev-112",
+      "authorName": "Bastien Lefèvre",
+      "authorEmail": "bastien.lefevre@gmail.com",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "karaoke_salle",
+      "visitContext": "Mardi · Blind Test & Tapas",
+      "comment": "Le blind test du mardi soir est génial entre potes du quartier Convention / Plaisance. On mange des tapas chaudes, on rit beaucoup et l’ambiance reste chaleureuse.",
+      "createdAt": "2026-11-08T08:56:23.800Z",
+      "helpfulCount": 10
+    },
+    {
+      "id": "rev-113",
+      "authorName": "Manon Chevalier",
+      "authorEmail": "manon.chevalier@proton.me",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "cuisine_tapas",
+      "visitContext": "Samedi soir · Dîner & Dessert",
+      "comment": "Omelette fermière généreuse pour moi, tartare pour mon compagnon et fondant chocolat à partager. Le rapport qualité-prix dans le 15e est imbattable.",
+      "createdAt": "2026-11-03T08:56:23.800Z",
+      "helpfulCount": 6
+    },
+    {
+      "id": "rev-114",
+      "authorName": "Olivier Garnier",
+      "authorEmail": "o.garnier@paris15.fr",
+      "verifiedEmail": true,
+      "rating": 5,
+      "category": "terrasse_bar",
+      "visitContext": "Habitué du 24 Rue de Vouillé",
+      "comment": "Mon QG du quartier : partie d’échecs à 18h avec un café ou une pression, puis dîner tapas et premières chansons à 21h. L’accueil d’Anil fait toute la différence.",
+      "createdAt": "2026-10-29T08:56:23.800Z",
+      "helpfulCount": 13
     }
   ]
 }
